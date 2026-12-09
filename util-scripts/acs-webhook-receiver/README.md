@@ -1,6 +1,10 @@
-# ACS webhook receiver (violation stream)
+# ACS webhook receiver
 
-Community sample: receive [ACS Generic Webhook](https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/integrating/integrate-using-generic-webhooks) **alert** notifications and print one [NDJSON](https://github.com/ndjson/ndjson-spec) line per alert on stdout.
+Tutorial sample for building an [ACS Generic Webhook](https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/integrating/integrate-using-generic-webhooks) **alert** receiver in Python. It includes a small reusable library and two working examples.
+
+The first is a shell script streamer: it prints each alert as it arrives ([NDJSON](https://github.com/ndjson/ndjson-spec) on stdout). The second is a Python utility, documented as a tutorial on how to build your own violation parser. By itself it is also useful: it picks a few alert fields, flattens the alert (which can include multiple violations), and writes each violation to a CSV file that rotates daily if you leave it running.
+
+The library lives in `webhook_core` (`create_webhook_app`, auth, `on_alert`). This README is the laptop lab path (Cloudflare Tunnel + ACS Username/Password). [DEVELOPERS.md](DEVELOPERS.md) covers the HTTP and handler contract if you want to write your own consumer, including the daily CSV example in more detail.
 
 Provided **as-is** without warranty or support from Red Hat (same as the rest of this contributions repository).
 
@@ -8,9 +12,10 @@ Provided **as-is** without warranty or support from Red Hat (same as the rest of
 
 | Piece | Role |
 | --- | --- |
-| `webhook_core/` | Reusable Python library: parse alert envelope, auth, `AlertHandler`, `create_webhook_app` |
-| `acs-violation-stream.sh` | CLI that listens and streams NDJSON (uses `webhook_core`) |
-| [DEVELOPERS.md](DEVELOPERS.md) | Library layout, contract, and building your own notifier (includes a daily CSV flatten example) |
+| `webhook_core/` | Reusable library: parse alert envelope, auth, `AlertHandler`, `create_webhook_app` |
+| `acs-violation-stream.sh` | Streamer CLI: one NDJSON object per alert on stdout |
+| `examples/unsigned_images_daily_csv.py` | Flatten violations into a daily CSV (optional `--policy-name`) |
+| [DEVELOPERS.md](DEVELOPERS.md) | Library contract and the flatten-example walkthrough |
 
 ## Requirements
 
