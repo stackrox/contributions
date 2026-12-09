@@ -1,6 +1,6 @@
 # ACS webhook receiver
 
-Tutorial sample for building an [ACS Generic Webhook](https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/integrating/integrate-using-generic-webhooks) **alert** receiver in Python. It includes a small reusable library and two working examples.
+Tutorial sample for building an [ACS Generic Webhook](https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/integrating/integrate-using-generic-webhooks) **alert** receiver in Python. It includes a small reusable library and two working examples.
 
 The first is a shell script streamer: it prints each alert as it arrives ([NDJSON](https://github.com/ndjson/ndjson-spec) on stdout). The second is a Python utility, documented as a tutorial on how to build your own violation parser. By itself it is also useful: it picks a few alert fields, flattens the alert (which can include multiple violations), and writes each violation to a CSV file that rotates daily if you leave it running.
 
