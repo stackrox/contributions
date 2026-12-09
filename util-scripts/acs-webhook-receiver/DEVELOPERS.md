@@ -15,7 +15,7 @@ For laptop lab wiring (tunnel, ACS Username/Password, Endpoint), see
 
 **How this was written:** this guide and the script under `examples/` were
 produced with AI assistance. `webhook_core` and the daily CSV example both have
-automated tests (see [Example status](#example-status)).
+automated tests (see [Tests](#tests)).
 
 ## Package layout
 
