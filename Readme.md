@@ -13,4 +13,5 @@ We'd love your feedback! Please take care with any of the configurations in this
 * `ingress/`  configurations for StackRox under popular Kubernetes ingress controllers
 * `completions/` shell auto-completions for roxctl
 * `util-scripts/` scripts using Stackrox API or roxctl for popular tasks (export to csv,...)
+  * `util-scripts/acs-webhook-receiver/` tutorial sample for ACS Generic Webhook alert receivers (NDJSON stream, reusable library, daily CSV example)
 * `guides/` instructions on how to configure ACS or integrate it with 3rd party services
